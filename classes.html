@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classes & Schedule · Citra Indah Karate Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #0D0D12;
+      --bg-card:    #14141C;
+      --bg-raised:  #1B1B26;
+      --accent:     #C8102E;
+      --accent-dim: #7A0A1C;
+      --gold:       #D4A017;
+      --text-primary: #F0EEE8;
+      --text-muted:   #8A8898;
+      --border:     rgba(255,255,255,0.07);
+      --radius:     10px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 40px; height: 64px;
+      background: rgba(13,13,18,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 2px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .logo-belt { display: flex; gap: 3px; }
+    .logo-belt i { width: 6px; height: 18px; border-radius: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 9px 20px; border-radius: var(--radius);
+      border: none; cursor: pointer; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #e5122f; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 72px 40px 56px;
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; top: 50%; right: -40px;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 14vw, 180px);
+      letter-spacing: 8px;
+      color: rgba(255,255,255,0.025);
+      pointer-events: none; user-select: none;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 3px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .page-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      letter-spacing: 3px; line-height: 1;
+      margin-bottom: 14px;
+    }
+    .page-sub {
+      font-size: 15px; color: var(--text-muted);
+      max-width: 500px; line-height: 1.7;
+    }
+
+    /* ── BELT DIVIDER ── */
+    .belt-divider { display: flex; height: 4px; }
+    .belt-divider div { flex: 1; }
+
+    /* ── SECTION ── */
+    .section { padding: 72px 40px; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 3px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      letter-spacing: 2px; margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 14px; color: var(--text-muted);
+      max-width: 500px; margin-bottom: 40px; line-height: 1.7;
+    }
+
+    /* ── CLASS CARDS ── */
+    .classes-stack { display: flex; flex-direction: column; gap: 24px; }
+
+    .class-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      transition: border-color 0.2s;
+    }
+    .class-card:hover { border-color: rgba(200,16,46,0.4); }
+
+    .class-card-left {
+      background: var(--bg-raised);
+      padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 16px;
+      border-right: 1px solid var(--border);
+    }
+    .class-icon-big {
+      width: 52px; height: 52px;
+      background: rgba(200,16,46,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .class-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 2px;
+      color: var(--text-primary);
+    }
+    .class-age-tag {
+      display: inline-block;
+      font-size: 11px; font-weight: 500;
+      color: var(--gold);
+      background: rgba(212,160,23,0.1);
+      padding: 4px 12px; border-radius: 999px;
+      width: fit-content;
+    }
+    .class-price-label {
+      font-size: 11px; color: var(--text-muted); margin-bottom: 2px; letter-spacing: 0.5px;
+    }
+    .class-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 1px; color: var(--accent);
+    }
+    .class-price-note {
+      font-size: 11px; color: var(--text-muted); margin-top: 2px;
+    }
+
+    .class-card-right { padding: 32px 28px; }
+    .class-desc {
+      font-size: 14px; color: var(--text-muted);
+      line-height: 1.75; margin-bottom: 24px;
+    }
+    .class-details-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 24px;
+    }
+    .detail-item-label {
+      font-size: 11px; color: var(--text-muted);
+      letter-spacing: 0.5px; margin-bottom: 4px;
+    }
+    .detail-item-value {
+      font-size: 14px; font-weight: 500; color: var(--text-primary);
+    }
+    .class-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 11px; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    /* ── SCHEDULE TABLE ── */
+    #schedule { background: var(--bg-card); }
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+    .day-col {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 160px;
+    }
+    .day-header {
+      padding: 10px 12px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .day-col.has-class .day-header { color: var(--accent); background: rgba(200,16,46,0.08); }
+    .day-slot {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-slot:last-child { border-bottom: none; }
+    .day-slot-time { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+    .day-slot-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+    .day-slot-badge {
+      display: inline-block; margin-top: 5px;
+      font-size: 10px; padding: 2px 8px; border-radius: 999px;
+    }
+    .badge-kids    { background: rgba(212,160,23,0.12); color: var(--gold); }
+    .badge-teen    { background: rgba(26,78,170,0.2);   color: #6fa3f7; }
+    .badge-private { background: rgba(200,16,46,0.12);  color: var(--accent); }
+    .day-empty {
+      padding: 20px 12px; text-align: center;
+      font-size: 11px; color: rgba(255,255,255,0.15);
+    }
+
+    /* ── GRADING ── */
+    .belts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .belt-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 16px;
+      transition: border-color 0.2s;
+    }
+    .belt-row:hover { border-color: rgba(255,255,255,0.15); }
+    .belt-swatch {
+      width: 10px; height: 44px;
+      border-radius: 4px; flex-shrink: 0;
+    }
+    .belt-rank {
+      font-size: 10px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 2px;
+    }
+    .belt-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .belt-kyu  { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .grading-note {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-size: 13px; color: var(--text-muted); line-height: 1.7;
+    }
+    .grading-note strong { color: var(--text-primary); }
+
+    /* ── PRICING ── */
+    #pricing { background: var(--bg-card); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .pricing-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pricing-card:hover { border-color: rgba(200,16,46,0.4); transform: translateY(-4px); }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, #1a0a10 0%, var(--bg-deep) 100%);
+    }
+    .featured-badge {
+      display: inline-block; width: fit-content;
+      font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(200,16,46,0.12);
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .pricing-icon { font-size: 28px; }
+    .pricing-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px; letter-spacing: 2px;
+    }
+    .pricing-target { font-size: 12px; color: var(--text-muted); margin-top: -14px; }
+    .pricing-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px; letter-spacing: 1px; color: var(--accent);
+      line-height: 1;
+    }
+    .pricing-amount sup { font-size: 18px; }
+    .pricing-amount-range {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px; letter-spacing: 1px; color: var(--accent);
+      line-height: 1;
+    }
+    .pricing-period { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .pricing-features li {
+      font-size: 13px; color: var(--text-muted);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .pricing-features li::before {
+      content: '✓'; color: var(--accent);
+      font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .pricing-cta {
+      margin-top: auto;
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; border: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .pricing-cta-outline {
+      background: transparent; color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .pricing-cta-outline:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+    .pricing-cta-red { background: var(--accent); color: #fff; }
+    .pricing-cta-red:hover { background: #e5122f; }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      padding: 64px 40px; text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .cta-strip h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 44px); letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .cta-strip p { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+    .btn-red {
+      background: var(--accent); color: #fff;
+      padding: 13px 32px; border-radius: var(--radius);
+      font-size: 14px; font-weight: 500; border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-red:hover { background: #e5122f; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 2px; color: var(--text-muted);
+    }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 12px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: var(--text-muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .page-hero { padding: 52px 20px 40px; }
+      .section { padding: 52px 20px; }
+      .class-card { grid-template-columns: 1fr; }
+      .class-card-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .week-grid { grid-template-columns: repeat(4, 1fr); }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+      .cta-strip { padding: 48px 20px; }
+    }
+    @media (max-width: 480px) {
+      .week-grid { grid-template-columns: repeat(2, 1fr); }
+      .class-details-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-belt">
+        <i style="background:#fff;"></i>
+        <i style="background:#E5B800;"></i>
+        <i style="background:#e5740a;"></i>
+        <i style="background:#1a7a3c;"></i>
+        <i style="background:#1a4eaa;"></i>
+        <i style="background:#8B0000;"></i>
+        <i style="background:#1a1a1a; border:1px solid #444;"></i>
+      </div>
+      CITRA INDAH <span>&nbsp;KARATE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="classes.html" class="active">Classes</a></li>
+      <li><a href="about.html#instructors">Instructors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I%27d+like+to+book+a+free+trial+class', '_blank')">Free trial</button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg">CLASSES</div>
+    <div class="eyebrow">Training programs</div>
+    <h1 class="page-title">Classes &<br>Schedule</h1>
+    <p class="page-sub">From young beginners to professional training — find the right program for your goals and experience level.</p>
+  </div>
+
+  <div class="belt-divider">
+    <div style="background:#fff;"></div>
+    <div style="background:#E5B800;"></div>
+    <div style="background:#e5740a;"></div>
+    <div style="background:#1a7a3c;"></div>
+    <div style="background:#1a4eaa;"></div>
+    <div style="background:#8B0000;"></div>
+    <div style="background:#1a1a1a;"></div>
+  </div>
+
+  <!-- CLASSES -->
+  <section id="classes" class="section">
+    <div class="section-label">Our programs</div>
+    <div class="section-title">All classes</div>
+    <p class="section-sub">Every program is built around the core karate values — discipline, respect, and continuous improvement.</p>
+
+    <div class="classes-stack">
+
+      <!-- Kids -->
+      <div class="class-card">
+        <div class="class-card-left">
+          <div class="class-icon-big">🥋</div>
+          <div class="class-name">Kids karate</div>
+          <span class="class-age-tag">Ages 5 – 12</span>
+          <div>
+            <div class="class-price-label">MONTHLY FEE</div>
+            <div class="class-price">Rp 350K – 450K</div>
+            <div class="class-price-note">Based on belt level</div>
+          </div>
+        </div>
+        <div class="class-card-right">
+          <p class="class-desc">
+            Our kids program introduces karate in a fun, structured, and safe environment. Children learn the foundations of Shotokan karate — stances, blocks, punches, kicks, and kata — while developing focus, coordination, and self-confidence that carries into every area of their lives.
+          </p>
+          <div class="class-details-grid">
+            <div>
+              <div class="detail-item-label">DAYS</div>
+              <div class="detail-item-value">Monday & Tuesday</div>
+            </div>
+            <div>
+              <div class="detail-item-label">TIME</div>
+              <div class="detail-item-value">15:00 – 17:00</div>
+            </div>
+            <div>
+              <div class="detail-item-label">DURATION</div>
+              <div class="detail-item-value">2 hours per session</div>
+            </div>
+            <div>
+              <div class="detail-item-label">LEVEL</div>
+              <div class="detail-item-value">Beginner to intermediate</div>
+            </div>
+          </div>
+          <div class="class-tags">
+            <span class="tag">Beginner friendly</span>
+            <span class="tag">Character building</span>
+            <span class="tag">Kata & basics</span>
+            <span class="tag">Belt grading available</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teen -->
+      <div class="class-card">
+        <div class="class-card-left">
+          <div class="class-icon-big">💪</div>
+          <div class="class-name">Teen training</div>
+          <span class="class-age-tag">Ages 12 – 20</span>
+          <div>
+            <div class="class-price-label">MONTHLY FEE</div>
+            <div class="class-price">Rp 500,000</div>
+            <div class="class-price-note">Fixed monthly rate</div>
+          </div>
+        </div>
+        <div class="class-card-right">
+          <p class="class-desc">
+            A more intensive program designed for teenagers and young adults. Students develop real technical depth — advanced kata, kumite sparring, footwork, and competition preparation. Classes push mental resilience alongside physical capability, preparing students for grading exams and tournaments.
+          </p>
+          <div class="class-details-grid">
+            <div>
+              <div class="detail-item-label">DAYS</div>
+              <div class="detail-item-value">Wednesday – Friday</div>
+            </div>
+            <div>
+              <div class="detail-item-label">TIME</div>
+              <div class="detail-item-value">15:00 – 17:00</div>
+            </div>
+            <div>
+              <div class="detail-item-label">DURATION</div>
+              <div class="detail-item-value">2 hours per session</div>
+            </div>
+            <div>
+              <div class="detail-item-label">LEVEL</div>
+              <div class="detail-item-value">All levels welcome</div>
+            </div>
+          </div>
+          <div class="class-tags">
+            <span class="tag">Kumite sparring</span>
+            <span class="tag">Advanced kata</span>
+            <span class="tag">Competition prep</span>
+            <span class="tag">Belt grading available</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Private -->
+      <div class="class-card">
+        <div class="class-card-left">
+          <div class="class-icon-big">🛡️</div>
+          <div class="class-name">Private training</div>
+          <span class="class-age-tag">All ages</span>
+          <div>
+            <div class="class-price-label">MONTHLY FEE</div>
+            <div class="class-price">Rp 850K – 2JT</div>
+            <div class="class-price-note">Contact us for a custom quote</div>
+          </div>
+        </div>
+        <div class="class-card-right">
+          <p class="class-desc">
+            Exclusive one-on-one or small group training tailored to your specific goals. Available for law enforcement, military personnel, and general public. Sessions cover applied self-defense, tactical movement, threat response, and conditioning — all drawn from proven karate principles adapted for real-world scenarios.
+          </p>
+          <div class="class-details-grid">
+            <div>
+              <div class="detail-item-label">DAYS</div>
+              <div class="detail-item-value">Saturday & Sunday</div>
+            </div>
+            <div>
+              <div class="detail-item-label">TIME</div>
+              <div class="detail-item-value">By arrangement</div>
+            </div>
+            <div>
+              <div class="detail-item-label">FORMAT</div>
+              <div class="detail-item-value">1-on-1 or small group</div>
+            </div>
+            <div>
+              <div class="detail-item-label">FOR</div>
+              <div class="detail-item-value">Law enforcement, military & public</div>
+            </div>
+          </div>
+          <div class="class-tags">
+            <span class="tag">Self-defense</span>
+            <span class="tag">Law enforcement</span>
+            <span class="tag">Military</span>
+            <span class="tag">Flexible schedule</span>
+            <span class="tag">Custom curriculum</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WEEKLY SCHEDULE -->
+  <section id="schedule" class="section">
+    <div class="section-label">Timetable</div>
+    <div class="section-title">Weekly schedule</div>
+    <p class="section-sub">A full week at a glance. Private sessions on weekends are flexible — contact us to book your slot.</p>
+
+    <div class="week-grid">
+
+      <div class="day-col has-class">
+        <div class="day-header">Mon</div>
+        <div class="day-slot">
+          <div class="day-slot-time">15:00 – 17:00</div>
+          <div class="day-slot-name">Kids Karate</div>
+          <span class="day-slot-badge badge-kids">Ages 5–12</span>
+        </div>
+      </div>
+
+      <div class="day-col has-class">
+        <div class="day-header">Tue</div>
+        <div class="day-slot">
+          <div class="day-slot-time">15:00 – 17:00</div>
+          <div class="day-slot-name">Kids Karate</div>
+          <span class="day-slot-badge badge-kids">Ages 5–12</span>
+        </div>
+      </div>
+
+      <div class="day-col has-class">
+        <div class="day-header">Wed</div>
+        <div class="day-slot">
+          <div class="day-slot-time">15:00 – 17:00</div>
+          <div class="day-slot-name">Teen Training</div>
+          <span class="day-slot-badge badge-teen">Ages 12–20</span>
+        </div>
+      </div>
+
+      <div class="day-col has-class">
+        <div class="day-header">Thu</div>
+        <div class="day-slot">
+          <div class="day-slot-time">15:00 – 17:00</div>
+          <div class="day-slot-name">Teen Training</div>
+          <span class="day-slot-badge badge-teen">Ages 12–20</span>
+        </div>
+      </div>
+
+      <div class="day-col has-class">
+        <div class="day-header">Fri</div>
+        <div class="day-slot">
+          <div class="day-slot-time">15:00 – 17:00</div>
+          <div class="day-slot-name">Teen Training</div>
+          <span class="day-slot-badge badge-teen">Ages 12–20</span>
+        </div>
+      </div>
+
+      <div class="day-col has-class">
+        <div class="day-header">Sat</div>
+        <div class="day-slot">
+          <div class="day-slot-time">By arrangement</div>
+          <div class="day-slot-name">Private Training</div>
+          <span class="day-slot-badge badge-private">Contact us</span>
+        </div>
+      </div>
+
+      <div class="day-col has-class">
+        <div class="day-header">Sun</div>
+        <div class="day-slot">
+          <div class="day-slot-time">By arrangement</div>
+          <div class="day-slot-name">Private Training</div>
+          <span class="day-slot-badge badge-private">Contact us</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GRADING / BELT SYSTEM -->
+  <section id="grading" class="section" style="background: var(--bg-card);">
+    <div class="section-label">Belt system</div>
+    <div class="section-title">Grading & ranks</div>
+    <p class="section-sub">Our 8-belt system follows the traditional Shotokan karate ranking structure. Grading exams are held regularly for eligible students.</p>
+
+    <div class="belts-grid">
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#FFFFFF; border: 1px solid rgba(255,255,255,0.2);"></div>
+        <div>
+          <div class="belt-rank">RANK 1</div>
+          <div class="belt-name">White belt</div>
+          <div class="belt-kyu">9th Kyu · Beginner</div>
+        </div>
+      </div>
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#E5B800;"></div>
+        <div>
+          <div class="belt-rank">RANK 2</div>
+          <div class="belt-name">Yellow belt</div>
+          <div class="belt-kyu">8th Kyu</div>
+        </div>
+      </div>
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#e5740a;"></div>
+        <div>
+          <div class="belt-rank">RANK 3</div>
+          <div class="belt-name">Orange belt</div>
+          <div class="belt-kyu">7th Kyu</div>
+        </div>
+      </div>
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#1a7a3c;"></div>
+        <div>
+          <div class="belt-rank">RANK 4</div>
+          <div class="belt-name">Green belt</div>
+          <div class="belt-kyu">6th Kyu</div>
+        </div>
+      </div>
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#1a4eaa;"></div>
+        <div>
+          <div class="belt-rank">RANK 5</div>
+          <div class="belt-name">Blue belt</div>
+          <div class="belt-kyu">5th Kyu</div>
+        </div>
+      </div>
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#7B3FA0;"></div>
+        <div>
+          <div class="belt-rank">RANK 6</div>
+          <div class="belt-name">Purple belt</div>
+          <div class="belt-kyu">4th Kyu</div>
+        </div>
+      </div>
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#8B0000;"></div>
+        <div>
+          <div class="belt-rank">RANK 7</div>
+          <div class="belt-name">Red belt</div>
+          <div class="belt-kyu">3rd – 1st Kyu · Brown</div>
+        </div>
+      </div>
+      <div class="belt-row">
+        <div class="belt-swatch" style="background:#1a1a1a; border: 1px solid #555;"></div>
+        <div>
+          <div class="belt-rank">RANK 8</div>
+          <div class="belt-name">Black belt</div>
+          <div class="belt-kyu">1st Dan and above · Shodan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grading-note">
+      <strong>Grading exams</strong> are held every 3–4 months for students who meet the minimum training hours and technical requirements set by the instructor. Exam fees are separate from monthly membership. Speak to your instructor to confirm your eligibility for the next grading session.
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section" style="background: var(--bg-deep);">
+    <div class="section-label">Membership</div>
+    <div class="section-title">Monthly fees</div>
+    <p class="section-sub">Simple, transparent pricing. No hidden fees — just monthly membership and optional grading exam fees.</p>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-icon">🥋</div>
+        <div>
+          <div class="pricing-name">Kids</div>
+          <div class="pricing-target">Ages 5 – 12</div>
+        </div>
+        <div>
+          <div class="pricing-amount-range">Rp 350K – 450K</div>
+          <div class="pricing-period">per month · based on belt level</div>
+        </div>
+        <ul class="pricing-features">
+          <li>Monday & Tuesday sessions</li>
+          <li>2 hours per class</li>
+          <li>Structured curriculum</li>
+          <li>Belt grading eligibility</li>
+          <li>Progress tracked by instructor</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-outline" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I%27m+interested+in+Kids+Karate+class', '_blank')">Enquire via WhatsApp</button>
+      </div>
+
+      <div class="pricing-card featured">
+        <span class="featured-badge">Most popular</span>
+        <div class="pricing-icon">💪</div>
+        <div>
+          <div class="pricing-name">Teen</div>
+          <div class="pricing-target">Ages 12 – 20</div>
+        </div>
+        <div>
+          <div class="pricing-amount">Rp 500<sup>K</sup></div>
+          <div class="pricing-period">per month · fixed rate</div>
+        </div>
+        <ul class="pricing-features">
+          <li>Wednesday, Thursday & Friday</li>
+          <li>2 hours per class (6 hrs/week)</li>
+          <li>Kumite & advanced kata</li>
+          <li>Competition preparation</li>
+          <li>Belt grading eligibility</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-red" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I%27m+interested+in+Teen+Karate+class', '_blank')">Book a free trial</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-icon">🛡️</div>
+        <div>
+          <div class="pricing-name">Private</div>
+          <div class="pricing-target">Law enforcement, military & public</div>
+        </div>
+        <div>
+          <div class="pricing-amount-range">Rp 850K – 2JT</div>
+          <div class="pricing-period">per month · custom quote</div>
+        </div>
+        <ul class="pricing-features">
+          <li>Saturday & Sunday sessions</li>
+          <li>Flexible time by arrangement</li>
+          <li>1-on-1 or small group format</li>
+          <li>Custom self-defense curriculum</li>
+          <li>Tailored to your profession</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-outline" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I%27m+interested+in+Private+Training', '_blank')">Get a custom quote</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <h2>Not sure which class is right?</h2>
+    <p>Message us on WhatsApp and we'll help you find the best fit for your age, goals, and experience.</p>
+    <button class="btn-red" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I+need+help+choosing+the+right+class', '_blank')">Chat with us on WhatsApp</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">CITRA INDAH <span>KARATE</span></div>
+    <p>© 2025 Citra Indah Karate Club · Medan</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="classes.html">Classes</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>

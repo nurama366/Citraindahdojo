@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Instructors · Citra Indah Karate Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #0D0D12;
+      --bg-card:    #14141C;
+      --bg-raised:  #1B1B26;
+      --accent:     #C8102E;
+      --gold:       #D4A017;
+      --text-primary: #F0EEE8;
+      --text-muted:   #8A8898;
+      --border:     rgba(255,255,255,0.07);
+      --radius:     10px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 40px; height: 64px;
+      background: rgba(13,13,18,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 2px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .logo-belt { display: flex; gap: 3px; }
+    .logo-belt i { width: 6px; height: 18px; border-radius: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 9px 20px; border-radius: var(--radius);
+      border: none; cursor: pointer; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #e5122f; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 72px 40px 56px;
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; top: 50%; right: -20px;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 14vw, 180px);
+      letter-spacing: 8px;
+      color: rgba(255,255,255,0.025);
+      pointer-events: none; user-select: none;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 3px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .page-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      letter-spacing: 3px; line-height: 1;
+      margin-bottom: 14px;
+    }
+    .page-sub {
+      font-size: 15px; color: var(--text-muted);
+      max-width: 520px; line-height: 1.7;
+    }
+
+    /* ── BELT DIVIDER ── */
+    .belt-divider { display: flex; height: 4px; }
+    .belt-divider div { flex: 1; }
+
+    /* ── SECTION ── */
+    .section { padding: 72px 40px; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 3px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      letter-spacing: 2px; margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 14px; color: var(--text-muted);
+      max-width: 520px; margin-bottom: 48px; line-height: 1.7;
+    }
+
+    /* ── ORIGIN STORY ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .story-text p {
+      font-size: 15px; color: var(--text-muted);
+      line-height: 1.85; margin-bottom: 18px;
+    }
+    .story-text p:last-child { margin-bottom: 0; }
+    .story-text strong { color: var(--text-primary); font-weight: 600; }
+
+    .story-aside { display: flex; flex-direction: column; gap: 14px; }
+
+    .milestone {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .milestone:hover { border-color: rgba(200,16,46,0.35); }
+    .milestone-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 1px;
+      color: var(--accent); line-height: 1;
+      flex-shrink: 0; width: 56px;
+    }
+    .milestone-title {
+      font-size: 14px; font-weight: 600;
+      color: var(--text-primary); margin-bottom: 4px;
+    }
+    .milestone-desc {
+      font-size: 12px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* ── VALUES ── */
+    .values-section { background: var(--bg-card); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .value-card {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .value-card:hover { border-color: rgba(200,16,46,0.3); transform: translateY(-3px); }
+    .value-icon { font-size: 26px; margin-bottom: 14px; }
+    .value-title {
+      font-size: 15px; font-weight: 600;
+      color: var(--text-primary); margin-bottom: 6px;
+    }
+    .value-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 56px;
+    }
+    .stat-cell {
+      padding: 28px 24px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px; letter-spacing: 1px; color: var(--accent); line-height: 1;
+    }
+    .stat-num sup { font-size: 20px; }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── INSTRUCTORS ── */
+    .instructors-stack { display: flex; flex-direction: column; gap: 32px; }
+
+    .instructor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      transition: border-color 0.2s;
+    }
+    .instructor-card:hover { border-color: rgba(200,16,46,0.35); }
+
+    .instructor-left {
+      background: var(--bg-raised);
+      border-right: 1px solid var(--border);
+      padding: 36px 28px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .instructor-avatar-lg {
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 1px;
+      background: rgba(200,16,46,0.12);
+      color: var(--accent);
+      border: 2px solid rgba(200,16,46,0.25);
+    }
+    .instructor-name-lg {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px; letter-spacing: 2px; line-height: 1.1;
+    }
+    .instructor-role {
+      font-size: 12px; color: var(--accent);
+      font-weight: 500; letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    .rank-display {
+      background: rgba(212,160,23,0.08);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: 8px; padding: 14px 16px;
+    }
+    .rank-label { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 4px; }
+    .rank-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 1px; color: var(--gold);
+    }
+
+    .exp-display { display: flex; align-items: center; gap: 12px; }
+    .exp-bar-wrap {
+      flex: 1; height: 4px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px; overflow: hidden;
+    }
+    .exp-bar { height: 100%; background: var(--accent); border-radius: 2px; }
+    .exp-label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+    .instructor-right { padding: 36px 32px; }
+    .instructor-bio {
+      font-size: 15px; color: var(--text-muted);
+      line-height: 1.85; margin-bottom: 28px;
+    }
+    .instructor-bio strong { color: var(--text-primary); }
+
+    .achievements-title {
+      font-size: 11px; font-weight: 500; letter-spacing: 2px;
+      color: var(--text-muted); text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .achievements-list {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .achievement-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .achievement-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 6px;
+    }
+
+    /* ── JOIN CTA ── */
+    .cta-strip {
+      padding: 72px 40px; text-align: center;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(160deg, #14141C 0%, #1a0a10 100%);
+    }
+    .cta-strip h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(30px, 4vw, 48px); letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .cta-strip p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
+    .btn-red {
+      background: var(--accent); color: #fff;
+      padding: 13px 32px; border-radius: var(--radius);
+      font-size: 14px; font-weight: 500; border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-red:hover { background: #e5122f; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 2px; color: var(--text-muted);
+    }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 12px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: var(--text-muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 860px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .instructor-card { grid-template-columns: 1fr; }
+      .instructor-left { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .page-hero, .section, .cta-strip { padding-left: 20px; padding-right: 20px; }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+      .stat-cell { padding: 20px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-belt">
+        <i style="background:#fff;"></i>
+        <i style="background:#E5B800;"></i>
+        <i style="background:#e5740a;"></i>
+        <i style="background:#1a7a3c;"></i>
+        <i style="background:#1a4eaa;"></i>
+        <i style="background:#8B0000;"></i>
+        <i style="background:#1a1a1a; border:1px solid #444;"></i>
+      </div>
+      CITRA INDAH <span>&nbsp;KARATE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I%27d+like+to+book+a+free+trial+class', '_blank')">Free trial</button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg">LEGACY</div>
+    <div class="eyebrow">Our story</div>
+    <h1 class="page-title">About the<br>Club</h1>
+    <p class="page-sub">Two decades of dedication, discipline, and championship karate — from Banda Aceh to Medan, the tradition continues.</p>
+  </div>
+
+  <div class="belt-divider">
+    <div style="background:#fff;"></div>
+    <div style="background:#E5B800;"></div>
+    <div style="background:#e5740a;"></div>
+    <div style="background:#1a7a3c;"></div>
+    <div style="background:#1a4eaa;"></div>
+    <div style="background:#8B0000;"></div>
+    <div style="background:#1a1a1a;"></div>
+  </div>
+
+  <!-- ORIGIN STORY -->
+  <section class="section">
+    <div class="section-label">Our history</div>
+    <div class="section-title">From Banda Aceh<br>to Medan</div>
+
+    <div class="story-grid">
+      <div class="story-text">
+        <p>
+          Our story began in <strong>2003 in Banda Aceh</strong>, under the banner of <strong>Kamikaze Defense School</strong> — a club that would go on to become one of the most decorated martial arts institutions in North Sumatra. From its earliest days, the school built a reputation not just for technical excellence, but for producing athletes of real character.
+        </p>
+        <p>
+          Over two decades, Kamikaze Defense School earned its place on the national and international stage — winning at the <strong>2008 Pekan Olahraga Nasional (PON)</strong>, competing at tournaments in <strong>Japan</strong>, claiming titles at the <strong>2012 National Tournament in Bali</strong>, and accumulating victories at countless regional and local competitions across Indonesia.
+        </p>
+        <p>
+          In <strong>2023</strong>, the club took a new form — <strong>Citra Indah Karate Club</strong>, now based in Medan. The name is new, but the lineage, the values, and the coaching team are the same. We carry twenty years of competitive history into every session we teach.
+        </p>
+      </div>
+
+      <div class="story-aside">
+        <div class="milestone">
+          <div class="milestone-year">2003</div>
+          <div>
+            <div class="milestone-title">Kamikaze Defense School founded</div>
+            <div class="milestone-desc">Established in Banda Aceh by Sensei Firman Kamal, laying the foundation for competitive karate in the region.</div>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-year">2008</div>
+          <div>
+            <div class="milestone-title">PON 2008 victory</div>
+            <div class="milestone-desc">Athletes from the school competed and won at the Pekan Olahraga Nasional — Indonesia's premier national multi-sport event.</div>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-year">2009</div>
+          <div>
+            <div class="milestone-title">International competition in Japan</div>
+            <div class="milestone-desc">Represented Indonesia at international karate tournaments, bringing global experience back to the club.</div>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-year">2012</div>
+          <div>
+            <div class="milestone-title">National Tournament, Bali</div>
+            <div class="milestone-desc">Championship titles at the national level, cementing the school's status among Indonesia's top karate clubs.</div>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-year">2023</div>
+          <div>
+            <div class="milestone-title">Citra Indah Karate Club, Medan</div>
+            <div class="milestone-desc">A new chapter opens in Medan — same coaches, same values, same championship DNA. Now serving the next generation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section values-section">
+    <div class="section-label">What we stand for</div>
+    <div class="section-title">Our values</div>
+    <p class="section-sub">Karate is more than technique. Everything we teach is built on four principles that outlast any trophy.</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <div class="value-title">Discipline</div>
+        <div class="value-desc">Showing up, doing the work, and holding yourself to a standard — in the dojo and in life.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Respect</div>
+        <div class="value-desc">For your instructors, your training partners, your opponents, and yourself. Respect is non-negotiable.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔥</div>
+        <div class="value-title">Excellence</div>
+        <div class="value-desc">We pursue mastery — not perfection. Every session is an opportunity to be better than yesterday.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🛡️</div>
+        <div class="value-title">Character</div>
+        <div class="value-desc">Championships are won and lost. Character is permanent. We build people as much as we build athletes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section id="instructors" class="section">
+    <div class="section-label">The coaches</div>
+    <div class="section-title">Our instructors</div>
+    <p class="section-sub">Two Dan 5 international-ranked instructors with a combined 50 years of karate experience.</p>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-cell">
+        <div class="stat-num">50<sup>+</sup></div>
+        <div class="stat-lbl">Combined years of experience</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">2</div>
+        <div class="stat-lbl">Dan 5 international instructors</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">20<sup>+</sup></div>
+        <div class="stat-lbl">Years of championship history</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">100<sup>+</sup></div>
+        <div class="stat-lbl">Students trained to date</div>
+      </div>
+    </div>
+
+    <div class="instructors-stack">
+
+      <!-- Sensei Firman -->
+      <div class="instructor-card">
+        <div class="instructor-left">
+          <div class="instructor-avatar-lg">FK</div>
+          <div>
+            <div class="instructor-name-lg">Sensei Firman Kamal</div>
+            <div class="instructor-role">Head Instructor & Main Coach</div>
+          </div>
+          <div class="rank-display">
+            <div class="rank-label">INTERNATIONAL RANK</div>
+            <div class="rank-value">5th Dan Black Belt</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px; letter-spacing:0.5px;">EXPERIENCE</div>
+            <div class="exp-display">
+              <div class="exp-bar-wrap">
+                <div class="exp-bar" style="width:100%;"></div>
+              </div>
+              <div class="exp-label">35 years</div>
+            </div>
+          </div>
+        </div>
+        <div class="instructor-right">
+          <p class="instructor-bio">
+            Sensei Firman Kamal is the founder of <strong>Kamikaze Defense School</strong> and the driving force behind every major achievement in the club's history. With <strong>35 years of karate experience</strong> and an international ranking of <strong>5th Dan</strong>, he represents one of the most decorated and respected instructors in North Sumatra.
+          </p>
+          <p class="instructor-bio">
+            Sensei Firman's coaching philosophy is rooted in the belief that <strong>true karate builds character first and champions second</strong>. Under his guidance, students have competed and won at the national PON, at international tournaments in Japan, and at the 2012 national championship in Bali. In 2023, he brought that legacy to Medan by establishing Citra Indah Karate Club — continuing the mission he started in Banda Aceh two decades ago.
+          </p>
+          <div class="achievements-title">Key achievements</div>
+          <div class="achievements-list">
+            <div class="achievement-item"><div class="achievement-dot"></div>Founded Kamikaze Defense School, Banda Aceh (2003)</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>Head coach for PON 2008 gold medal campaign</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>Led team to international competition in Japan</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>National Tournament champion, Bali 2012</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>Multiple regional and local tournament victories</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>International 5th Dan certification</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sensei Asha -->
+      <div class="instructor-card">
+        <div class="instructor-left">
+          <div class="instructor-avatar-lg">AK</div>
+          <div>
+            <div class="instructor-name-lg">Sensei Asha Kamal</div>
+            <div class="instructor-role">Instructor</div>
+          </div>
+          <div class="rank-display">
+            <div class="rank-label">INTERNATIONAL RANK</div>
+            <div class="rank-value">5th Dan Black Belt</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px; letter-spacing:0.5px;">EXPERIENCE</div>
+            <div class="exp-display">
+              <div class="exp-bar-wrap">
+                <div class="exp-bar" style="width:43%;"></div>
+              </div>
+              <div class="exp-label">15 years</div>
+            </div>
+          </div>
+        </div>
+        <div class="instructor-right">
+          <p class="instructor-bio">
+            Sensei Asha Kamal brings <strong>15 years of karate experience</strong> and an international <strong>5th Dan ranking</strong> to the club. Having trained and grown under the Kamikaze Defense School system, she brings both deep technical knowledge and a personal understanding of the student's journey — from first bow to black belt.
+          </p>
+          <p class="instructor-bio">
+            As an instructor at Citra Indah, Sensei Asha is known for her <strong>precision in technique coaching</strong> and her ability to connect with students at every level. Her sessions combine rigorous training with clear, methodical instruction — ensuring that every student builds a strong, correct foundation from day one.
+          </p>
+          <div class="achievements-title">Key achievements</div>
+          <div class="achievements-list">
+            <div class="achievement-item"><div class="achievement-dot"></div>International 5th Dan Black Belt certification</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>15 years of active training and instruction</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>Trained under the Kamikaze Defense School system</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>Specialist in kata technique and foundational coaching</div>
+            <div class="achievement-item"><div class="achievement-dot"></div>Part of the team that brought the club's legacy to Medan</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <h2>Train under championship coaches</h2>
+    <p>Book a free trial class and experience what 20+ years of karate excellence feels like in person.</p>
+    <button class="btn-red" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I%27d+like+to+book+a+free+trial+class+at+Citra+Indah+Karate+Club', '_blank')">Book a free trial on WhatsApp</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">CITRA INDAH <span>KARATE</span></div>
+    <p>© 2025 Citra Indah Karate Club · Medan</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="classes.html">Classes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>

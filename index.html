@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citra Indah Karate Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #0D0D12;
+      --bg-card:    #14141C;
+      --bg-raised:  #1B1B26;
+      --accent:     #C8102E;
+      --accent-dim: #7A0A1C;
+      --gold:       #D4A017;
+      --text-primary: #F0EEE8;
+      --text-muted:   #8A8898;
+      --border:     rgba(255,255,255,0.07);
+      --radius:     10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 40px; height: 64px;
+      background: rgba(13,13,18,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 2px;
+      color: var(--text-primary);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .logo-belt {
+      display: flex; gap: 3px;
+    }
+    .logo-belt i {
+      width: 6px; height: 18px; border-radius: 2px;
+    }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px; color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 9px 20px;
+      border-radius: var(--radius);
+      border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #e5122f; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 40px 60px;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 22vw, 280px);
+      letter-spacing: 12px;
+      color: rgba(255,255,255,0.025);
+      white-space: nowrap;
+      pointer-events: none; user-select: none;
+    }
+    .hero-eyebrow {
+      font-size: 12px; font-weight: 500; letter-spacing: 3px;
+      color: var(--accent); text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 9vw, 110px);
+      line-height: 0.95; letter-spacing: 3px;
+      color: var(--text-primary);
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 16px; color: var(--text-muted);
+      max-width: 460px; line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+    .btn-red {
+      background: var(--accent); color: #fff;
+      padding: 13px 28px; border-radius: var(--radius);
+      font-size: 14px; font-weight: 500; border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-red:hover { background: #e5122f; }
+    .btn-ghost {
+      background: transparent; color: var(--text-primary);
+      padding: 13px 28px; border-radius: var(--radius);
+      font-size: 14px; font-weight: 500;
+      border: 1px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+    .hero-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+    }
+    .hero-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px; letter-spacing: 1px;
+      color: var(--text-primary);
+    }
+    .hero-stat-num span { color: var(--accent); }
+    .hero-stat-label {
+      font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px;
+    }
+
+    /* Belt strip divider */
+    .belt-divider {
+      display: flex; height: 4px;
+    }
+    .belt-divider div { flex: 1; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 40px; }
+    .section-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 3px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: 2px; color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 14px; color: var(--text-muted);
+      max-width: 480px; margin-bottom: 40px;
+    }
+
+    /* ── CLASSES ── */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .class-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+    .class-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .class-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,16,46,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 16px;
+    }
+    .class-card h3 {
+      font-size: 16px; font-weight: 600;
+      color: var(--text-primary); margin-bottom: 6px;
+    }
+    .class-card p {
+      font-size: 13px; color: var(--text-muted); line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .class-age {
+      display: inline-block;
+      font-size: 11px; font-weight: 500;
+      color: var(--gold);
+      background: rgba(212,160,23,0.1);
+      padding: 3px 10px; border-radius: 999px;
+    }
+
+    /* ── SCHEDULE ── */
+    #schedule { background: var(--bg-card); }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .schedule-day {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .schedule-day-header {
+      background: rgba(200,16,46,0.15);
+      padding: 10px 16px;
+      font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+      color: var(--accent); text-transform: uppercase;
+    }
+    .schedule-slot {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .schedule-slot:last-child { border-bottom: none; }
+    .schedule-slot-time {
+      font-size: 11px; color: var(--text-muted); margin-bottom: 2px;
+    }
+    .schedule-slot-class {
+      font-size: 13px; font-weight: 500; color: var(--text-primary);
+    }
+
+    /* ── INSTRUCTORS ── */
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .instructor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .instructor-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 600;
+      background: rgba(200,16,46,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(200,16,46,0.25);
+    }
+    .instructor-name {
+      font-size: 16px; font-weight: 600; color: var(--text-primary);
+    }
+    .instructor-rank {
+      font-size: 12px; color: var(--gold); margin-top: 2px;
+    }
+    .instructor-bio {
+      font-size: 13px; color: var(--text-muted); line-height: 1.65;
+    }
+    .instructor-badges {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .badge {
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(135deg, #14141C 0%, #1a0a10 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-section .section-title { color: var(--text-primary); }
+    .cta-section p {
+      font-size: 15px; color: var(--text-muted);
+      max-width: 420px; margin: 0 auto 32px;
+    }
+    .cta-contact {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .contact-item svg { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 2px; color: var(--text-muted);
+    }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 12px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: var(--text-muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px 48px; }
+      section { padding: 60px 20px; }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-belt">
+        <i style="background:#fff;"></i>
+        <i style="background:#E5B800;"></i>
+        <i style="background:#e5740a;"></i>
+        <i style="background:#1a7a3c;"></i>
+        <i style="background:#1a4eaa;"></i>
+        <i style="background:#8B0000;"></i>
+        <i style="background:#1a1a1a; border: 1px solid #444;"></i>
+      </div>
+      CITRA INDAH <span>&nbsp;KARATE</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="classes.html#schedule">Schedule</a></li>
+      <li><a href="about.html#instructors">Instructors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.location.href='contact.html'">Free trial</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">KARATE</div>
+    <div class="hero-eyebrow">Jonggol, Kabupaten Bogor · Est. 2023</div>
+    <h1>FORGE<br>YOUR<br><em>SPIRIT</em></h1>
+    <p class="hero-sub">
+      Citra Indah Karate Club trains students of all ages in discipline, technique, and character. Your journey to the black belt starts here.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-red" onclick="window.location.href='contact.html'">Book a free trial class</button>
+      <button class="btn-ghost" onclick="window.location.href='classes.html'">See our classes</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">200<span>+</span></div>
+        <div class="hero-stat-label">Active students</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">20<span>+</span></div>
+        <div class="hero-stat-label">Years of training</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">15<span>+</span></div>
+        <div class="hero-stat-label">Black belts awarded</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Belt colour divider -->
+  <div class="belt-divider">
+    <div style="background:#fff;"></div>
+    <div style="background:#E5B800;"></div>
+    <div style="background:#e5740a;"></div>
+    <div style="background:#1a7a3c;"></div>
+    <div style="background:#1a4eaa;"></div>
+    <div style="background:#8B0000;"></div>
+    <div style="background:#1a1a1a;"></div>
+  </div>
+
+  <!-- CLASSES -->
+  <section id="classes">
+    <div class="section-eyebrow">Training programs</div>
+    <div class="section-title">Our classes</div>
+    <p class="section-sub">Every class is built around respect, discipline, and continuous improvement — whatever your level.</p>
+    <div class="classes-grid">
+      <div class="class-card">
+        <div class="class-icon">🥋</div>
+        <h3>Kids karate</h3>
+        <p>Fun, structured classes that build confidence, focus, and coordination from an early age.</p>
+        <span class="class-age">Ages 5 – 12</span>
+      </div>
+      <div class="class-card">
+        <div class="class-icon">💪</div>
+        <h3>Teen & adult</h3>
+        <p>Develop real technique and mental toughness. Open to all levels from complete beginners upward.</p>
+        <span class="class-age">Ages 13+</span>
+      </div>
+      <div class="class-card">
+        <div class="class-icon">🏆</div>
+        <h3>Competition team</h3>
+        <p>Advanced training focused on kata, kumite, and representing the club at regional tournaments.</p>
+        <span class="class-age">By selection</span>
+      </div>
+      <div class="class-card">
+        <div class="class-icon">🛡️</div>
+        <h3>Self-defense</h3>
+        <p>Practical situational awareness and self-protection techniques drawn from karate fundamentals.</p>
+        <span class="class-age">All ages</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="section-eyebrow">Weekly timetable</div>
+    <div class="section-title">Class schedule</div>
+    <p class="section-sub">Classes run Monday through Saturday. Drop-ins welcome — contact us to confirm availability.</p>
+    <div class="schedule-grid">
+      <div class="schedule-day">
+        <div class="schedule-day-header">Monday</div>
+        <div class="schedule-slot">
+          <div class="schedule-slot-time">4:00 PM – 5:00 PM</div>
+          <div class="schedule-slot-class">Kids karate</div>
+        </div>
+        <div class="schedule-slot">
+          <div class="schedule-slot-time">6:30 PM – 8:00 PM</div>
+          <div class="schedule-slot-class">Teen & adult</div>
+        </div>
+      </div>
+      <div class="schedule-day">
+        <div class="schedule-day-header">Wednesday</div>
+        <div class="schedule-slot">
+          <div class="schedule-slot-time">4:00 PM – 5:00 PM</div>
+          <div class="schedule-slot-class">Kids karate</div>
+        </div>
+        <div class="schedule-slot">
+          <div class="schedule-slot-time">6:30 PM – 8:00 PM</div>
+          <div class="schedule-slot-class">Teen & adult</div>
+        </div>
+      </div>
+      <div class="schedule-day">
+        <div class="schedule-day-header">Friday</div>
+        <div class="schedule-slot">
+          <div class="schedule-slot-time">5:00 PM – 7:00 PM</div>
+          <div class="schedule-slot-class">Competition team</div>
+        </div>
+      </div>
+      <div class="schedule-day">
+        <div class="schedule-day-header">Saturday</div>
+        <div class="schedule-slot">
+          <div class="schedule-slot-time">8:00 AM – 9:30 AM</div>
+          <div class="schedule-slot-class">Self-defense</div>
+        </div>
+        <div class="schedule-slot">
+          <div class="schedule-slot-time">10:00 AM – 11:30 AM</div>
+          <div class="schedule-slot-class">Kids karate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section id="instructors">
+    <div class="section-eyebrow">The team</div>
+    <div class="section-title">Our instructors</div>
+    <p class="section-sub">Certified, experienced, and dedicated to bringing out the best in every student.</p>
+    <div class="instructors-grid">
+      <div class="instructor-card">
+        <div class="instructor-avatar">SA</div>
+        <div>
+          <div class="instructor-name">Sensei Firman Kamal</div>
+          <div class="instructor-rank">5th Dan Black Belt · Head Instructor</div>
+        </div>
+        <p class="instructor-bio">
+          Over 35 years of Gojukai karate experience. National tournament champion and certified instructor with the JKA. Sensei Ahmad founded Citra Indah Karate Club with a vision to bring world-class martial arts training to Medan.
+        </p>
+        <div class="instructor-badges">
+          <span class="badge">Shotokan</span>
+          <span class="badge">JKA Certified</span>
+          <span class="badge">Head coach</span>
+        </div>
+      </div>
+      <div class="instructor-card">
+        <div class="instructor-avatar">SR</div>
+        <div>
+          <div class="instructor-name">Sensei Rina</div>
+          <div class="instructor-rank">3rd Dan Black Belt · Youth Instructor</div>
+        </div>
+        <p class="instructor-bio">
+          Specialist in children's martial arts education with 10+ years experience. Sensei Rina's classes emphasise character building, respect, and fun — making karate a joy for every young student.
+        </p>
+        <div class="instructor-badges">
+          <span class="badge">Youth specialist</span>
+          <span class="badge">Kata coach</span>
+          <span class="badge">10+ years</span>
+        </div>
+      </div>
+      <div class="instructor-card">
+        <div class="instructor-avatar">SB</div>
+        <div>
+          <div class="instructor-name">Sensei Budi</div>
+          <div class="instructor-rank">4th Dan Black Belt · Competition Coach</div>
+        </div>
+        <p class="instructor-bio">
+          Former national kumite competitor and now the driving force behind Citra Indah's competition team. His athletes have won medals at regional and national level championships.
+        </p>
+        <div class="instructor-badges">
+          <span class="badge">Kumite</span>
+          <span class="badge">Competition</span>
+          <span class="badge">Ex-national athlete</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section id="contact" class="cta-section">
+    <div class="section-eyebrow">Get started</div>
+    <div class="section-title">Your first class is free</div>
+    <p>Come and try a session with no commitment. Reach out on WhatsApp or visit us at the dojo — we'd love to meet you.</p>
+    <button class="btn-red" onclick="window.open('https://wa.me/6281265318913?text=Hi%2C+I%27d+like+to+book+a+free+trial+class+at+Citra+Indah+Karate+Club', '_blank')">
+      Chat on WhatsApp
+    </button>
+    <div class="cta-contact">
+      <span class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Jl. Citra Indah, Medan, North Sumatra
+      </span>
+      <span class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 18z"/></svg>
+        +62 812-3456-7890
+      </span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">CITRA INDAH <span>KARATE</span></div>
+    <p>© 2025 Citra Indah Karate Club · Medan</p>
+    <div class="footer-links">
+      <a href="classes.html">Classes</a>
+      <a href="classes.html#schedule">Schedule</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
